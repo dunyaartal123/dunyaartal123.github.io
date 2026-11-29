@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dunya Artal Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;600&display=swap">
+<style>
+/* VOICE: polished Google-Sites-style engineering portfolio, calm and professional
+   IDEA: a showcase reel: each project gets a full-width banner, then four short facts
+   PICTURE: the robots themselves, full width (video for the Starlife robot)
+   COLOUR and TYPE: white pages, deep navy bands, one amber accent; Montserrat headings + Open Sans
+   LAYOUT: banner hero, project index strip, one big block per project, about, contact */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0d1420);--soft:light-dark(#f3f5f8,#141d2b);--ink:light-dark(#1a2230,#e8ecf2);--mute:light-dark(#5a6475,#9fa9b8);
+--navy:#0f1b2d;--amber:#f2a33a;--line:light-dark(#e2e6ec,#243042)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Open Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Montserrat,system-ui,sans-serif;margin:0;line-height:1.12;text-wrap:balance}
+a{color:inherit}
+img,video{display:block;width:100%;height:100%;object-fit:cover}
+.w{max-width:1120px;margin:0 auto;padding:0 max(5vw,18px)}
+
+nav{position:sticky;top:0;z-index:9;background:var(--navy);color:#fff}
+nav .w{display:flex;align-items:center;gap:4px 26px;flex-wrap:wrap;min-height:58px}
+nav b{font-family:Montserrat,sans-serif;margin-right:auto;letter-spacing:.02em}
+nav a{text-decoration:none;font-size:15px;font-weight:600;padding:8px 0;opacity:.85}
+nav a:hover,nav a:focus-visible{opacity:1;color:var(--amber)}
+
+.hero{position:relative;min-height:min(78vh,640px);display:flex;align-items:flex-end;color:#fff;background:var(--navy)}
+.hero video{position:absolute;inset:0;opacity:.55}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,27,45,.25),rgba(15,27,45,.92))}
+.hero .w{position:relative;z-index:1;padding-bottom:clamp(36px,6vw,72px);width:100%}
+.hero h1{font-size:clamp(42px,7vw,76px);font-weight:800}
+.hero .sub{font-family:Montserrat,sans-serif;font-weight:600;font-size:clamp(18px,2.4vw,24px);color:var(--amber);margin:10px 0 14px}
+.hero p{max-width:34em;margin:0 0 26px;font-size:18px;opacity:.92}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;font-size:15px}
+.btn.a{background:var(--amber);color:var(--navy)}
+.btn.b{border:2px solid rgba(255,255,255,.7);color:#fff}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+
+.strip{background:var(--soft);padding:40px 0}
+.strip h2{font-size:15px;text-transform:none;color:var(--mute);font-weight:600;margin-bottom:16px}
+.idx{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.idx a{text-decoration:none;background:var(--bg);border-radius:14px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.idx .im{aspect-ratio:16/10;background:var(--navy);position:relative}
+.idx .im img{position:absolute;inset:0}
+.idx div.t{padding:12px 14px}
+.idx b{display:block;font-family:Montserrat,sans-serif;font-size:16px}
+.idx span{font-size:13px;color:var(--mute)}
+.idx a:hover b{color:var(--amber)}
+
+.proj{padding:clamp(48px,7vw,88px) 0;border-top:1px solid var(--line)}
+.banner{border-radius:18px;overflow:hidden;background:var(--navy);aspect-ratio:16/8;position:relative;margin-bottom:28px}
+.banner img,.banner video{position:absolute;inset:0}
+.top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-start;margin-bottom:10px}
+.proj h2{font-size:clamp(30px,4.5vw,44px);font-weight:800}
+.when{font-size:14px;color:var(--mute);font-weight:600;margin-top:6px}
+.award{background:var(--amber);color:var(--navy);font-weight:700;font-size:14px;padding:6px 14px;border-radius:999px;white-space:nowrap}
+.lede{font-size:20px;max-width:40em;margin:8px 0 28px}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;border-top:3px solid var(--navy);padding-top:20px}
+:root[data-theme=dark] .facts{border-color:var(--amber)}
+.facts h3{font-size:14px;color:var(--amber);margin-bottom:6px;font-weight:700}
+.facts p{margin:0;font-size:15px}
+.more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:26px}
+.more figure{margin:0;border-radius:12px;overflow:hidden;aspect-ratio:4/3;position:relative;background:var(--soft)}
+.more figure img{position:absolute;inset:0}
+.more figcaption{position:absolute;left:8px;bottom:8px;background:rgba(15,27,45,.8);color:#fff;font-size:12px;padding:3px 8px;border-radius:6px}
+.note{font-size:13px;color:var(--mute);margin-top:12px}
+
+.flow{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:clamp(6px,1.4vw,16px);padding:24px;flex-wrap:wrap;color:#fff}
+.flow div{background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.35);border-radius:12px;padding:12px 14px;text-align:center;font-size:14px;min-width:110px}
+.flow div b{display:block;font-family:Montserrat,sans-serif;font-size:15px;color:var(--amber)}
+.flow i{font-style:normal;color:var(--amber);font-size:22px}
+.flow .cap{position:absolute;left:20px;top:16px;font-size:13px;opacity:.75;background:none;border:0;padding:0;min-width:0;text-align:left}
+
+.about{background:var(--soft);padding:clamp(48px,7vw,80px) 0}
+.about .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+.about h2{font-size:clamp(28px,4vw,38px);margin-bottom:14px}
+.about p{margin:0 0 14px}
+.xp div{padding:12px 0;border-bottom:1px solid var(--line)}
+.xp b{display:block;font-weight:600}
+.xp span{font-size:14px;color:var(--mute)}
+
+.contact{background:var(--navy);color:#fff;padding:clamp(48px,7vw,80px) 0;text-align:center}
+.contact h2{font-size:clamp(28px,4.5vw,42px);margin-bottom:10px}
+.contact p{opacity:.85;margin:0 auto 24px;max-width:32em}
+.contact .btns{justify-content:center}
+footer{background:var(--navy);color:rgba(255,255,255,.6);font-size:13px;text-align:center;padding:0 0 26px}
+
+@media(max-width:860px){.idx{grid-template-columns:repeat(2,minmax(0,1fr))}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.about .w{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.facts,.more{grid-template-columns:minmax(0,1fr)}.banner{aspect-ratio:4/3}.flow i{transform:rotate(90deg)}.flow{flex-direction:column}}
+.builds{padding:clamp(48px,7vw,88px) 0;border-top:1px solid var(--line)}
+.builds h2{font-size:clamp(30px,4.5vw,44px);font-weight:800}
+.builds .lede{margin-bottom:26px}
+.bgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.bcard{background:var(--soft);border-radius:16px;overflow:hidden}
+.bcard .v{aspect-ratio:3/4;position:relative;background:var(--navy)}
+.bcard .v video{position:absolute;inset:0}
+.bcard .t{padding:16px 18px 20px}
+.bcard h3{font-size:20px;margin-bottom:6px}
+.bcard p{margin:0 0 10px;font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:12px;font-weight:600;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+@media(max-width:860px){.bgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.bgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+
+<nav><div class="w">
+<b>Dunya Artal</b>
+<a href="#projects">Projects</a><a href="#builds">Builds</a><a href="#about">About</a><a href="#contact">Contact</a>
+</div></nav>
+
+<header class="hero">
+<video src="img/starlife-robot.mp4" poster="img/starlife-poster.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
+<div class="w">
+<h1>Dunya Artal</h1>
+<div class="sub">Robotics &amp; Embedded Systems · On-device AI</div>
+<p>I build robots and offline AI hardware, end to end: CAD, electronics and the code that runs on the device. Computer Science at Bard College, Class of 2029.</p>
+<div class="btns"><a class="btn a" href="#projects">See my projects</a><a class="btn b" href="#contact">Resume &amp; contact</a></div>
+</div>
+</header>
+
+<section class="strip" id="projects"><div class="w">
+<h2>Featured projects</h2>
+<div class="idx">
+<a href="#omni"><div class="im"><img src="img/starlife-robot.jpg" alt=""></div><div class="t"><b>Omni-Wheel Robot</b><span>Starlife internship · 2026</span></div></a>
+<a href="#torch"><div class="im"><img src="img/ht-open.jpg" alt=""></div><div class="t"><b>Hidden Torch</b><span>2nd Place + Special Award</span></div></a>
+<a href="#desk"><div class="im" style="display:flex;align-items:center;justify-content:center;color:var(--amber);font-family:Montserrat,sans-serif;font-weight:700">Local AI · Voice · Servo</div><div class="t"><b>Desk Robot</b><span>Personal project · 2026</span></div></a>
+<a href="#noor"><div class="im"><img src="img/noor-pi-speakers.jpg" alt=""></div><div class="t"><b>Noor</b><span>2 awards · Google hackathon</span></div></a>
+</div>
+</div></section>
+
+<article class="proj" id="omni"><div class="w">
+<div class="banner"><video src="img/starlife-robot.mp4" poster="img/starlife-poster.jpg" autoplay muted loop playsinline aria-label="Omni-wheel robot driving and spinning in a hallway"></video></div>
+<div class="top"><div><h2>Omni-Wheel Robot</h2><div class="when">Summer internship at Starlife · 2026</div></div></div>
+<p class="lede">A mobile robot on omni-wheels that can drive and spin in any direction, built and tested during my internship.</p>
+<div class="facts">
+<div><h3>Overview</h3><p>Omni-wheel mobile base with onboard electronics, driven from a laptop.</p></div>
+<div><h3>My role</h3><p>Built and tested the robot combining hardware and software.</p></div>
+<div><h3>Tools</h3><p>Omni-wheel drive, onboard electronics, VS Code</p></div>
+<div><h3>Outcome</h3><p>Working prototype driving and rotating in live tests.</p></div>
+</div>
+<p class="note">More detail coming from my final internship presentation.</p>
+</div></article>
+
+<article class="proj" id="torch"><div class="w">
+<div class="banner" style="background:#f4ece6"><img src="img/ht-sheet.jpg" alt="Hidden Torch concept sheet: open, closed, side, back and exploded views, size in hand, and screen modes" style="object-fit:contain"></div>
+<div class="top"><div><h2>Hidden Torch</h2><div class="when">Concept design &amp; research · 2024 to now · Project lead</div></div><span class="award">🏆 2nd Place + Special Award, TechMeet 2026</span></div>
+<p class="lede">An offline AI tutor disguised as a compact mirror, for girls in conflict zones who are barred from school. Close the lid and the conversation disappears.</p>
+<div class="facts">
+<div><h3>Problem</h3><p>Girls in Afghanistan are banned from secondary school, and a phone or laptop can be found and taken.</p></div>
+<div><h3>My role</h3><p>Led user interviews with about 30 girls in Afghanistan (with my mentor) and designed the device around what they needed.</p></div>
+<div><h3>Design</h3><p>Real mirror on top; touchscreen, mic and small computer below. Speech, AI and voice all on-device.</p></div>
+<div><h3>Next</h3><p>Hidden Torch v2: a working prototype with a small team, and formal research at Bard.</p></div>
+</div>
+<div class="more">
+<figure><img src="img/ht-open.jpg" alt="Open compact with mirror and touchscreen"><figcaption>Open view</figcaption></figure>
+<figure style="background:#efe7e1"><img src="img/ht-exploded.jpg" alt="Exploded internal view" style="object-fit:contain"><figcaption>Internal layout</figcaption></figure>
+<figure style="background:#0f1b2d;display:flex;align-items:center;justify-content:center;color:#fff;padding:16px;text-align:center;font-size:15px">Presented at Mid-Hudson Valley TechMeet, Vassar College, Nov 2026</figure>
+</div>
+<p class="note">Concept renderings created with AI image tools from my design.</p>
+</div></article>
+
+<article class="proj" id="desk"><div class="w">
+<div class="banner"><div class="flow" role="img" aria-label="System diagram: microphone to speech recognition to local language model to voice, with animated face and servo head">
+<div class="cap">How it works · everything runs on the device</div>
+<div><b>Listen</b>Mic + voice detection</div><i>→</i>
+<div><b>Understand</b>Faster-Whisper</div><i>→</i>
+<div><b>Think</b>Qwen2.5 via llama.cpp</div><i>→</i>
+<div><b>Respond</b>Voice + animated face + servo head</div>
+</div></div>
+<div class="top"><div><h2>Desk Robot</h2><div class="when">Personal project · 2026 · Solo</div></div><span class="award" style="background:transparent;border:2px solid var(--amber);color:var(--ink)">Software working · assembly in progress</span></div>
+<p class="lede">A desktop robot you can talk to hands-free. Its language model, speech recognition and face animation all run locally, with no cloud.</p>
+<div class="facts">
+<div><h3>AI</h3><p>Quantized 1.5B-parameter model (Qwen2.5, 4-bit) served by llama.cpp, connected to Python over HTTP.</p></div>
+<div><h3>Voice</h3><p>Faster-Whisper with mic calibration and voice detection; it stops listening while speaking so it never hears itself.</p></div>
+<div><h3>Hardware</h3><p>Raspberry Pi 5, LCD over SPI, servo driver over I²C, separate 5 V servo supply.</p></div>
+<div><h3>CAD</h3><p>Screwless snap-fit enclosure in FreeCAD (rev. 3, 135 × 110 × 112 mm), 12-file STL print package.</p></div>
+</div>
+</div></article>
+
+<article class="proj" id="noor"><div class="w">
+<div class="banner"><img src="img/noor-farsi.jpg" alt="Terminal showing Noor answering a question in Farsi" style="object-position:center 40%"></div>
+<div class="top"><div><h2>Noor</h2><div class="when">Google Women Techmakers She Builds AI · 2024 · Team project</div></div><span class="award">🏆 Best Use of Gemma</span></div>
+<p class="lede">An offline voice tutor that runs a fine-tuned Gemma model on a Raspberry Pi 5 and answers in Farsi and English. The starting point for Hidden Torch.</p>
+<div class="facts">
+<div><h3>Problem</h3><p>Afghan girls cut off from school often have no reliable internet.</p></div>
+<div><h3>My role</h3><p>User experience; after the hackathon I led interviews with girls in Afghanistan.</p></div>
+<div><h3>Tools</h3><p>Raspberry Pi 5, fine-tuned Gemma, speakers.</p></div>
+<div><h3>Outcome</h3><p>Best Use of Gemma and Best of Women's Economic Equality and Leadership. <a href="https://devpost.com/software/offline-education">Devpost</a></p></div>
+</div>
+<div class="more">
+<figure><img src="img/noor-pi-speakers.jpg" alt="Raspberry Pi 5 connected to speakers"><figcaption>Pi 5 + speakers</figcaption></figure>
+<figure><img src="img/noor-setup.jpg" alt="Raspberry Pi desktop during setup"><figcaption>First setup</figcaption></figure>
+<figure><img src="img/noor-farsi.jpg" alt="Noor answering in Farsi"><figcaption>Answering in Farsi</figcaption></figure>
+</div>
+</div></article>
+
+<section class="builds" id="builds"><div class="w">
+<h2>More builds</h2>
+<p class="lede">Arduino robots and sensor systems I built and tested in 2025.</p>
+<div class="bgrid">
+<div class="bcard"><div class="v"><video src="img/line-follower.mp4" poster="img/line-follower.jpg" autoplay muted loop playsinline aria-label="Tracked Arduino robot following a curvy black line"></video></div><div class="t"><h3>Line-Following Robot</h3><p>A tracked Arduino robot that reads the floor and steers itself along a curvy black line, start to finish.</p><div class="tags"><span>Arduino</span><span>Sensors</span><span>Control logic</span></div></div></div>
+<div class="bcard"><div class="v"><video src="img/robot-car.mp4" poster="img/robot-car.jpg" autoplay muted loop playsinline aria-label="Four-wheel robot car driving on a wood floor"></video></div><div class="t"><h3>4WD Robot Car</h3><p>A four-wheel-drive car on an acrylic chassis, powered by two Li-ion batteries, with a wireless control board and an LED number display.</p><div class="tags"><span>Motors</span><span>Wiring</span><span>Wireless board</span></div></div></div>
+<div class="bcard"><div class="v"><video src="img/distance-alarm.mp4" poster="img/distance-alarm.jpg" autoplay muted loop playsinline aria-label="Ultrasonic sensor with LCD switching between Safe and Danger"></video></div><div class="t"><h3>Distance Alarm</h3><p>An ultrasonic sensor measures distance; when something gets too close, the LCD switches from "Safe" to "Danger" and the warning LED turns on.</p><div class="tags"><span>Ultrasonic sensor</span><span>LCD</span><span>Arduino</span></div></div></div>
+</div>
+</div></section>
+
+<section class="about" id="about"><div class="w">
+<div>
+<h2>About me</h2>
+<p>I'm a Computer Science student at Bard College who loves building things where hardware and software meet, especially robots and AI that work without the internet.</p>
+<p>Before engineering, I co-founded a women's-rights mural collective in Kabul. That's still why I build: technology for people who are often left out. I speak Dari, Pashto, Urdu and English.</p>
+</div>
+<div class="xp">
+<div><b>Intern, Starlife</b><span>Summer 2026 · Robotics, hardware and software</span></div>
+<div><b>Co-founder, Bard Robotics &amp; Electronics Club</b><span>2026 to now</span></div>
+<div><b>Robotics lessons, Bard TLS project</b><span>2026 to now · Beginner robotics for autistic young adults</span></div>
+<div><b>Operations intern, International Rescue Committee</b><span>Summer 2025 · New York City</span></div>
+<div><b>Founder, Art for Power</b><span>2024 to now · Art program for refugee children</span></div>
+</div>
+</div></section>
+
+<section class="contact" id="contact"><div class="w">
+<h2>Let's work together</h2>
+<p>Looking for robotics and hardware internships in New York City.</p>
+<div class="btns">
+<a class="btn a" href="#contact">Email: add your email</a>
+<a class="btn b" href="https://github.com/dunyaartal123">GitHub</a>
+<a class="btn b" href="#contact">LinkedIn: add link</a>
+<a class="btn b" href="#contact">Resume: add PDF</a>
+</div>
+</div></section>
+<footer>© 2026 Dunya Artal</footer>
+</body>
+</html>
