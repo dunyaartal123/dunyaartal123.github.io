@@ -13,8 +13,8 @@
    COLOUR and TYPE: white pages, deep navy bands, one amber accent; Montserrat headings + Open Sans
    LAYOUT: banner hero, project index strip, one big block per project, about, contact */
 :root{color-scheme:light dark;
---bg:light-dark(#ffffff,#0d1420);--soft:light-dark(#f3f5f8,#141d2b);--ink:light-dark(#1a2230,#e8ecf2);--mute:light-dark(#5a6475,#9fa9b8);
---navy:#0f1b2d;--amber:#f2a33a;--line:light-dark(#e2e6ec,#243042)}
+--bg:light-dark(#ffffff,#0f1420);--soft:light-dark(#f2f5fb,#171e2c);--ink:light-dark(#1a2230,#e8ecf2);--mute:light-dark(#5a6475,#9fa9b8);
+--navy:#2f6bff;--amber:#e8502d;--deep:#14213d;--line:light-dark(#e2e6ec,#243042)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:64px}
@@ -25,24 +25,25 @@ a{color:inherit}
 img,video{display:block;width:100%;height:100%;object-fit:cover}
 .w{max-width:1120px;margin:0 auto;padding:0 max(5vw,18px)}
 
-nav{position:sticky;top:0;z-index:9;background:var(--navy);color:#fff}
+nav{position:sticky;top:0;z-index:9;background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line)}
 nav .w{display:flex;align-items:center;gap:4px 26px;flex-wrap:wrap;min-height:58px}
 nav b{font-family:Montserrat,sans-serif;margin-right:auto;letter-spacing:.02em}
 nav a{text-decoration:none;font-size:15px;font-weight:600;padding:8px 0;opacity:.85}
-nav a:hover,nav a:focus-visible{opacity:1;color:var(--amber)}
+nav a:hover,nav a:focus-visible{opacity:1;color:var(--navy)}
 
-.hero{position:relative;min-height:min(78vh,640px);display:flex;align-items:flex-end;color:#fff;background:var(--navy)}
-.hero video{position:absolute;inset:0;opacity:.55}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,27,45,.25),rgba(15,27,45,.92))}
-.hero .w{position:relative;z-index:1;padding-bottom:clamp(36px,6vw,72px);width:100%}
-.hero h1{font-size:clamp(42px,7vw,76px);font-weight:800}
-.hero .sub{font-family:Montserrat,sans-serif;font-weight:600;font-size:clamp(18px,2.4vw,24px);color:var(--amber);margin:10px 0 14px}
-.hero p{max-width:34em;margin:0 0 26px;font-size:18px;opacity:.92}
+.hero{background:linear-gradient(135deg,var(--soft),light-dark(#e8efff,#16203a));color:var(--ink);padding:clamp(40px,6vw,80px) 0}
+.hero .w{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero .vid{border-radius:22px;overflow:hidden;aspect-ratio:4/3;position:relative;box-shadow:0 20px 50px rgba(47,107,255,.25)}
+.hero .vid video{position:absolute;inset:0}
+.hero h1{font-size:clamp(42px,6.5vw,70px);font-weight:800;color:var(--deep)}
+:root[data-theme=dark] .hero h1{color:#fff}
+.hero .sub{font-family:Montserrat,sans-serif;font-weight:700;font-size:clamp(18px,2.2vw,22px);color:var(--navy);margin:10px 0 14px}
+.hero p{max-width:34em;margin:0 0 22px;font-size:18px;color:var(--mute)}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
 .btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;font-size:15px}
-.btn.a{background:var(--amber);color:var(--navy)}
-.btn.b{border:2px solid rgba(255,255,255,.7);color:#fff}
-.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.btn.a{background:var(--navy);color:#fff}
+.btn.b{border:2px solid var(--navy);color:var(--navy)}
+.btn:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
 
 .strip{background:var(--soft);padding:40px 0}
 .strip h2{font-size:15px;text-transform:none;color:var(--mute);font-weight:600;margin-bottom:16px}
@@ -53,7 +54,7 @@ nav a:hover,nav a:focus-visible{opacity:1;color:var(--amber)}
 .idx div.t{padding:12px 14px}
 .idx b{display:block;font-family:Montserrat,sans-serif;font-size:16px}
 .idx span{font-size:13px;color:var(--mute)}
-.idx a:hover b{color:var(--amber)}
+.idx a:hover b{color:var(--navy)}
 
 .proj{padding:clamp(48px,7vw,88px) 0;border-top:1px solid var(--line)}
 .banner{border-radius:18px;overflow:hidden;background:var(--navy);aspect-ratio:16/8;position:relative;margin-bottom:28px}
@@ -61,22 +62,22 @@ nav a:hover,nav a:focus-visible{opacity:1;color:var(--amber)}
 .top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-start;margin-bottom:10px}
 .proj h2{font-size:clamp(30px,4.5vw,44px);font-weight:800}
 .when{font-size:14px;color:var(--mute);font-weight:600;margin-top:6px}
-.award{background:var(--amber);color:var(--navy);font-weight:700;font-size:14px;padding:6px 14px;border-radius:999px;white-space:nowrap}
+.award{background:var(--amber);color:#fff;font-weight:700;font-size:14px;padding:6px 14px;border-radius:999px;white-space:nowrap}
 .lede{font-size:20px;max-width:40em;margin:8px 0 28px}
 .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;border-top:3px solid var(--navy);padding-top:20px}
 :root[data-theme=dark] .facts{border-color:var(--amber)}
-.facts h3{font-size:14px;color:var(--amber);margin-bottom:6px;font-weight:700}
+.facts h3{font-size:14px;color:var(--navy);margin-bottom:6px;font-weight:700}
 .facts p{margin:0;font-size:15px}
 .more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:26px}
 .more figure{margin:0;border-radius:12px;overflow:hidden;aspect-ratio:4/3;position:relative;background:var(--soft)}
 .more figure img{position:absolute;inset:0}
-.more figcaption{position:absolute;left:8px;bottom:8px;background:rgba(15,27,45,.8);color:#fff;font-size:12px;padding:3px 8px;border-radius:6px}
+.more figcaption{position:absolute;left:8px;bottom:8px;background:rgba(20,33,61,.82);color:#fff;font-size:12px;padding:3px 8px;border-radius:6px}
 .note{font-size:13px;color:var(--mute);margin-top:12px}
 
 .flow{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:clamp(6px,1.4vw,16px);padding:24px;flex-wrap:wrap;color:#fff}
-.flow div{background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.35);border-radius:12px;padding:12px 14px;text-align:center;font-size:14px;min-width:110px}
-.flow div b{display:block;font-family:Montserrat,sans-serif;font-size:15px;color:var(--amber)}
-.flow i{font-style:normal;color:var(--amber);font-size:22px}
+.flow div{background:rgba(255,255,255,.16);border:1.5px solid rgba(255,255,255,.6);border-radius:12px;padding:12px 14px;text-align:center;font-size:14px;min-width:110px}
+.flow div b{display:block;font-family:Montserrat,sans-serif;font-size:15px;color:#fff}
+.flow i{font-style:normal;color:#fff;font-size:22px}
 .flow .cap{position:absolute;left:20px;top:16px;font-size:13px;opacity:.75;background:none;border:0;padding:0;min-width:0;text-align:left}
 
 .about{background:var(--soft);padding:clamp(48px,7vw,80px) 0}
@@ -90,9 +91,10 @@ nav a:hover,nav a:focus-visible{opacity:1;color:var(--amber)}
 .contact{background:var(--navy);color:#fff;padding:clamp(48px,7vw,80px) 0;text-align:center}
 .contact h2{font-size:clamp(28px,4.5vw,42px);margin-bottom:10px}
 .contact p{opacity:.85;margin:0 auto 24px;max-width:32em}
-.contact .btns{justify-content:center}
-footer{background:var(--navy);color:rgba(255,255,255,.6);font-size:13px;text-align:center;padding:0 0 26px}
+.contact .btns{justify-content:center}.contact .btn.a{background:#fff;color:var(--navy)}.contact .btn.b{border-color:#fff;color:#fff}
+footer{background:var(--navy);color:rgba(255,255,255,.8);font-size:13px;text-align:center;padding:0 0 26px}
 
+@media(max-width:760px){.hero .w{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:860px){.idx{grid-template-columns:repeat(2,minmax(0,1fr))}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.about .w{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){.facts,.more{grid-template-columns:minmax(0,1fr)}.banner{aspect-ratio:4/3}.flow i{transform:rotate(90deg)}.flow{flex-direction:column}}
 .builds{padding:clamp(48px,7vw,88px) 0;border-top:1px solid var(--line)}
@@ -110,13 +112,13 @@ footer{background:var(--navy);color:rgba(255,255,255,.6);font-size:13px;text-ali
 @media(max-width:860px){.bgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.bgrid{grid-template-columns:minmax(0,1fr)}}
 .stats{display:flex;flex-wrap:wrap;gap:10px 34px;margin:0 0 26px}
-.stats div{font-size:14px;opacity:.85}
-.stats b{display:block;font-family:Montserrat,sans-serif;font-size:30px;color:var(--amber);line-height:1.1;opacity:1}
+.stats div{font-size:14px;color:var(--mute)}
+.stats b{display:block;font-family:Montserrat,sans-serif;font-size:30px;color:var(--amber);line-height:1.1}
 .deskimg{display:flex;align-items:center;justify-content:center}.deskimg svg{width:70%;height:auto}
 .skills{padding:clamp(48px,7vw,80px) 0;border-top:1px solid var(--line)}
 .skills h2{font-size:clamp(30px,4.5vw,44px);font-weight:800;margin-bottom:24px}
 .sk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
-.sk div{background:var(--soft);border-radius:14px;padding:18px 20px;border-top:4px solid var(--amber)}
+.sk div{background:var(--soft);border-radius:14px;padding:18px 20px;border-top:4px solid var(--navy)}
 .sk h3{font-size:16px;margin-bottom:8px}
 .sk p{margin:0;font-size:15px;color:var(--mute)}
 .bcard{display:flex;flex-direction:column}.bcard .t{flex:1}
@@ -131,16 +133,16 @@ footer{background:var(--navy);color:rgba(255,255,255,.6);font-size:13px;text-ali
 <a href="#projects">Projects</a><a href="#builds">Builds</a><a href="#skills">Skills</a><a href="#about">About</a><a href="#contact">Contact</a>
 </div></nav>
 
-<header class="hero">
-<video src="starlife-robot.mp4" poster="starlife-poster.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
-<div class="w">
+<header class="hero"><div class="w">
+<div>
 <h1>Dunya Artal</h1>
 <div class="sub">Robotics &amp; Embedded Systems · On-device AI</div>
 <p>I build robots and offline AI hardware, end to end: CAD, electronics and the code that runs on the device. Computer Science at Bard College, Class of 2029.</p>
 <div class="stats"><div><b>7</b>projects built</div><div><b>4</b>awards</div><div><b>4</b>languages spoken</div></div>
 <div class="btns"><a class="btn a" href="#projects">See my projects</a><a class="btn b" href="#contact">Resume &amp; contact</a></div>
 </div>
-</header>
+<div class="vid"><video src="starlife-robot.mp4" poster="starlife-poster.jpg" autoplay muted loop playsinline aria-label="Omni-wheel robot driving in a hallway"></video></div>
+</div></header>
 
 <section class="strip" id="projects"><div class="w">
 <h2>Featured projects</h2>
@@ -178,7 +180,7 @@ footer{background:var(--navy);color:rgba(255,255,255,.6);font-size:13px;text-ali
 <div class="more">
 <figure><img src="ht-open.jpg" alt="Open compact with mirror and touchscreen"><figcaption>Open view</figcaption></figure>
 <figure style="background:#efe7e1"><img src="ht-exploded.jpg" alt="Exploded internal view" style="object-fit:contain"><figcaption>Internal layout</figcaption></figure>
-<figure style="background:#0f1b2d;display:flex;align-items:center;justify-content:center;color:#fff;padding:16px;text-align:center;font-size:15px">Presented at Mid-Hudson Valley TechMeet, Vassar College, Nov 2026</figure>
+<figure style="background:var(--navy);display:flex;align-items:center;justify-content:center;color:#fff;padding:16px;text-align:center;font-size:15px">Presented at Mid-Hudson Valley TechMeet, Vassar College, Nov 2026</figure>
 </div>
 <p class="note">Concept renderings created with AI image tools from my design.</p>
 </div></article>
@@ -222,7 +224,7 @@ footer{background:var(--navy);color:rgba(255,255,255,.6);font-size:13px;text-ali
 <h2>More builds</h2>
 <p class="lede">Arduino robots and sensor systems I built and tested in 2025.</p>
 <div class="bgrid">
-<div class="bcard"><div class="v"><video src="line-follower.mp4" poster="line-follower.jpg" autoplay muted loop playsinline aria-label="Tracked Arduino robot following a curvy black line"></video></div><div class="t"><h3>Line-Following Robot</h3><p>A tracked Arduino robot that reads the floor and steers itself along a curvy black line, start to finish.</p><div class="tags"><span>Arduino</span><span>Sensors</span><span>Control logic</span></div></div></div>
+<div class="bcard"><div class="v"><video src="line-follower.mp4" poster="line-follower.jpg" autoplay muted loop playsinline aria-label="Zumo robot following a curvy black line"></video></div><div class="t"><h3>Line-Following Robot</h3><p>A Zumo robot programmed with Arduino that reads the floor with its line sensors and steers itself along a curvy black line, start to finish.</p><div class="tags"><span>Zumo</span><span>Arduino</span><span>Line sensors</span></div></div></div>
 <div class="bcard"><div class="v"><video src="robot-car.mp4" poster="robot-car.jpg" autoplay muted loop playsinline aria-label="Four-wheel robot car driving on a wood floor"></video></div><div class="t"><h3>4WD Robot Car</h3><p>A four-wheel-drive car on an acrylic chassis, powered by two Li-ion batteries, with a wireless control board and an LED number display.</p><div class="tags"><span>Motors</span><span>Wiring</span><span>Wireless board</span></div></div></div>
 <div class="bcard"><div class="v"><video src="distance-alarm.mp4" poster="distance-alarm.jpg" autoplay muted loop playsinline aria-label="Ultrasonic sensor with LCD switching between Safe and Danger"></video></div><div class="t"><h3>Distance Alarm</h3><p>An ultrasonic sensor measures distance; when something gets too close, the LCD switches from "Safe" to "Danger" and the warning LED turns on.</p><div class="tags"><span>Ultrasonic sensor</span><span>LCD</span><span>Arduino</span></div></div></div>
 </div>
