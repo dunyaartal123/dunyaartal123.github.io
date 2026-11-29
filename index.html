@@ -109,21 +109,35 @@ footer{background:var(--navy);color:rgba(255,255,255,.6);font-size:13px;text-ali
 .tags span{font-size:12px;font-weight:600;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
 @media(max-width:860px){.bgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.bgrid{grid-template-columns:minmax(0,1fr)}}
+.stats{display:flex;flex-wrap:wrap;gap:10px 34px;margin:0 0 26px}
+.stats div{font-size:14px;opacity:.85}
+.stats b{display:block;font-family:Montserrat,sans-serif;font-size:30px;color:var(--amber);line-height:1.1;opacity:1}
+.deskimg{display:flex;align-items:center;justify-content:center}.deskimg svg{width:70%;height:auto}
+.skills{padding:clamp(48px,7vw,80px) 0;border-top:1px solid var(--line)}
+.skills h2{font-size:clamp(30px,4.5vw,44px);font-weight:800;margin-bottom:24px}
+.sk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.sk div{background:var(--soft);border-radius:14px;padding:18px 20px;border-top:4px solid var(--amber)}
+.sk h3{font-size:16px;margin-bottom:8px}
+.sk p{margin:0;font-size:15px;color:var(--mute)}
+.bcard{display:flex;flex-direction:column}.bcard .t{flex:1}
+@media(max-width:860px){.sk{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.sk{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
 
 <nav><div class="w">
 <b>Dunya Artal</b>
-<a href="#projects">Projects</a><a href="#builds">Builds</a><a href="#about">About</a><a href="#contact">Contact</a>
+<a href="#projects">Projects</a><a href="#builds">Builds</a><a href="#skills">Skills</a><a href="#about">About</a><a href="#contact">Contact</a>
 </div></nav>
 
 <header class="hero">
-<video src="img/starlife-robot.mp4" poster="img/starlife-poster.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
+<video src="starlife-robot.mp4" poster="starlife-poster.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
 <div class="w">
 <h1>Dunya Artal</h1>
 <div class="sub">Robotics &amp; Embedded Systems · On-device AI</div>
 <p>I build robots and offline AI hardware, end to end: CAD, electronics and the code that runs on the device. Computer Science at Bard College, Class of 2029.</p>
+<div class="stats"><div><b>7</b>projects built</div><div><b>4</b>awards</div><div><b>4</b>languages spoken</div></div>
 <div class="btns"><a class="btn a" href="#projects">See my projects</a><a class="btn b" href="#contact">Resume &amp; contact</a></div>
 </div>
 </header>
@@ -131,15 +145,15 @@ footer{background:var(--navy);color:rgba(255,255,255,.6);font-size:13px;text-ali
 <section class="strip" id="projects"><div class="w">
 <h2>Featured projects</h2>
 <div class="idx">
-<a href="#omni"><div class="im"><img src="img/starlife-robot.jpg" alt=""></div><div class="t"><b>Omni-Wheel Robot</b><span>Starlife internship · 2026</span></div></a>
-<a href="#torch"><div class="im"><img src="img/ht-open.jpg" alt=""></div><div class="t"><b>Hidden Torch</b><span>2nd Place + Special Award</span></div></a>
-<a href="#desk"><div class="im" style="display:flex;align-items:center;justify-content:center;color:var(--amber);font-family:Montserrat,sans-serif;font-weight:700">Local AI · Voice · Servo</div><div class="t"><b>Desk Robot</b><span>Personal project · 2026</span></div></a>
-<a href="#noor"><div class="im"><img src="img/noor-pi-speakers.jpg" alt=""></div><div class="t"><b>Noor</b><span>2 awards · Google hackathon</span></div></a>
+<a href="#omni"><div class="im"><img src="starlife-robot.jpg" alt=""></div><div class="t"><b>Omni-Wheel Robot</b><span>Starlife internship · 2026</span></div></a>
+<a href="#torch"><div class="im"><img src="ht-open.jpg" alt=""></div><div class="t"><b>Hidden Torch</b><span>2nd Place + Special Award</span></div></a>
+<a href="#desk"><div class="im deskimg"><svg viewBox="0 0 160 100" aria-hidden="true"><rect x="52" y="16" width="56" height="36" rx="8" fill="#22324b"/><rect x="58" y="22" width="44" height="24" rx="4" fill="#081019"/><rect x="66" y="28" width="9" height="11" rx="3" fill="#f2a33a"/><rect x="85" y="28" width="9" height="11" rx="3" fill="#f2a33a"/><rect x="75" y="52" width="10" height="8" fill="#22324b"/><rect x="46" y="60" width="68" height="30" rx="10" fill="#2c4466"/><circle cx="62" cy="75" r="2" fill="#0f1b2d"/><circle cx="70" cy="75" r="2" fill="#0f1b2d"/><rect x="92" y="73" width="14" height="4" rx="2" fill="#f2a33a"/></svg></div><div class="t"><b>Desk Robot</b><span>Personal project · 2026</span></div></a>
+<a href="#noor"><div class="im"><img src="noor-pi-speakers.jpg" alt=""></div><div class="t"><b>Noor</b><span>2 awards · Google hackathon</span></div></a>
 </div>
 </div></section>
 
 <article class="proj" id="omni"><div class="w">
-<div class="banner"><video src="img/starlife-robot.mp4" poster="img/starlife-poster.jpg" autoplay muted loop playsinline aria-label="Omni-wheel robot driving and spinning in a hallway"></video></div>
+<div class="banner"><video src="starlife-robot.mp4" poster="starlife-poster.jpg" autoplay muted loop playsinline aria-label="Omni-wheel robot driving and spinning in a hallway"></video></div>
 <div class="top"><div><h2>Omni-Wheel Robot</h2><div class="when">Summer internship at Starlife · 2026</div></div></div>
 <p class="lede">A mobile robot on omni-wheels that can drive and spin in any direction, built and tested during my internship.</p>
 <div class="facts">
@@ -152,7 +166,7 @@ footer{background:var(--navy);color:rgba(255,255,255,.6);font-size:13px;text-ali
 </div></article>
 
 <article class="proj" id="torch"><div class="w">
-<div class="banner" style="background:#f4ece6"><img src="img/ht-sheet.jpg" alt="Hidden Torch concept sheet: open, closed, side, back and exploded views, size in hand, and screen modes" style="object-fit:contain"></div>
+<div class="banner" style="background:#f4ece6"><img src="ht-sheet.jpg" alt="Hidden Torch concept sheet: open, closed, side, back and exploded views, size in hand, and screen modes" style="object-fit:contain"></div>
 <div class="top"><div><h2>Hidden Torch</h2><div class="when">Concept design &amp; research · 2024 to now · Project lead</div></div><span class="award">🏆 2nd Place + Special Award, TechMeet 2026</span></div>
 <p class="lede">An offline AI tutor disguised as a compact mirror, for girls in conflict zones who are barred from school. Close the lid and the conversation disappears.</p>
 <div class="facts">
@@ -162,8 +176,8 @@ footer{background:var(--navy);color:rgba(255,255,255,.6);font-size:13px;text-ali
 <div><h3>Next</h3><p>Hidden Torch v2: a working prototype with a small team, and formal research at Bard.</p></div>
 </div>
 <div class="more">
-<figure><img src="img/ht-open.jpg" alt="Open compact with mirror and touchscreen"><figcaption>Open view</figcaption></figure>
-<figure style="background:#efe7e1"><img src="img/ht-exploded.jpg" alt="Exploded internal view" style="object-fit:contain"><figcaption>Internal layout</figcaption></figure>
+<figure><img src="ht-open.jpg" alt="Open compact with mirror and touchscreen"><figcaption>Open view</figcaption></figure>
+<figure style="background:#efe7e1"><img src="ht-exploded.jpg" alt="Exploded internal view" style="object-fit:contain"><figcaption>Internal layout</figcaption></figure>
 <figure style="background:#0f1b2d;display:flex;align-items:center;justify-content:center;color:#fff;padding:16px;text-align:center;font-size:15px">Presented at Mid-Hudson Valley TechMeet, Vassar College, Nov 2026</figure>
 </div>
 <p class="note">Concept renderings created with AI image tools from my design.</p>
@@ -188,7 +202,7 @@ footer{background:var(--navy);color:rgba(255,255,255,.6);font-size:13px;text-ali
 </div></article>
 
 <article class="proj" id="noor"><div class="w">
-<div class="banner"><img src="img/noor-farsi.jpg" alt="Terminal showing Noor answering a question in Farsi" style="object-position:center 40%"></div>
+<div class="banner"><img src="noor-farsi.jpg" alt="Terminal showing Noor answering a question in Farsi" style="object-position:center 40%"></div>
 <div class="top"><div><h2>Noor</h2><div class="when">Google Women Techmakers She Builds AI · 2024 · Team project</div></div><span class="award">🏆 Best Use of Gemma</span></div>
 <p class="lede">An offline voice tutor that runs a fine-tuned Gemma model on a Raspberry Pi 5 and answers in Farsi and English. The starting point for Hidden Torch.</p>
 <div class="facts">
@@ -198,9 +212,9 @@ footer{background:var(--navy);color:rgba(255,255,255,.6);font-size:13px;text-ali
 <div><h3>Outcome</h3><p>Best Use of Gemma and Best of Women's Economic Equality and Leadership. <a href="https://devpost.com/software/offline-education">Devpost</a></p></div>
 </div>
 <div class="more">
-<figure><img src="img/noor-pi-speakers.jpg" alt="Raspberry Pi 5 connected to speakers"><figcaption>Pi 5 + speakers</figcaption></figure>
-<figure><img src="img/noor-setup.jpg" alt="Raspberry Pi desktop during setup"><figcaption>First setup</figcaption></figure>
-<figure><img src="img/noor-farsi.jpg" alt="Noor answering in Farsi"><figcaption>Answering in Farsi</figcaption></figure>
+<figure><img src="noor-pi-speakers.jpg" alt="Raspberry Pi 5 connected to speakers"><figcaption>Pi 5 + speakers</figcaption></figure>
+<figure><img src="noor-setup.jpg" alt="Raspberry Pi desktop during setup"><figcaption>First setup</figcaption></figure>
+<figure><img src="noor-farsi.jpg" alt="Noor answering in Farsi"><figcaption>Answering in Farsi</figcaption></figure>
 </div>
 </div></article>
 
@@ -208,9 +222,19 @@ footer{background:var(--navy);color:rgba(255,255,255,.6);font-size:13px;text-ali
 <h2>More builds</h2>
 <p class="lede">Arduino robots and sensor systems I built and tested in 2025.</p>
 <div class="bgrid">
-<div class="bcard"><div class="v"><video src="img/line-follower.mp4" poster="img/line-follower.jpg" autoplay muted loop playsinline aria-label="Tracked Arduino robot following a curvy black line"></video></div><div class="t"><h3>Line-Following Robot</h3><p>A tracked Arduino robot that reads the floor and steers itself along a curvy black line, start to finish.</p><div class="tags"><span>Arduino</span><span>Sensors</span><span>Control logic</span></div></div></div>
-<div class="bcard"><div class="v"><video src="img/robot-car.mp4" poster="img/robot-car.jpg" autoplay muted loop playsinline aria-label="Four-wheel robot car driving on a wood floor"></video></div><div class="t"><h3>4WD Robot Car</h3><p>A four-wheel-drive car on an acrylic chassis, powered by two Li-ion batteries, with a wireless control board and an LED number display.</p><div class="tags"><span>Motors</span><span>Wiring</span><span>Wireless board</span></div></div></div>
-<div class="bcard"><div class="v"><video src="img/distance-alarm.mp4" poster="img/distance-alarm.jpg" autoplay muted loop playsinline aria-label="Ultrasonic sensor with LCD switching between Safe and Danger"></video></div><div class="t"><h3>Distance Alarm</h3><p>An ultrasonic sensor measures distance; when something gets too close, the LCD switches from "Safe" to "Danger" and the warning LED turns on.</p><div class="tags"><span>Ultrasonic sensor</span><span>LCD</span><span>Arduino</span></div></div></div>
+<div class="bcard"><div class="v"><video src="line-follower.mp4" poster="line-follower.jpg" autoplay muted loop playsinline aria-label="Tracked Arduino robot following a curvy black line"></video></div><div class="t"><h3>Line-Following Robot</h3><p>A tracked Arduino robot that reads the floor and steers itself along a curvy black line, start to finish.</p><div class="tags"><span>Arduino</span><span>Sensors</span><span>Control logic</span></div></div></div>
+<div class="bcard"><div class="v"><video src="robot-car.mp4" poster="robot-car.jpg" autoplay muted loop playsinline aria-label="Four-wheel robot car driving on a wood floor"></video></div><div class="t"><h3>4WD Robot Car</h3><p>A four-wheel-drive car on an acrylic chassis, powered by two Li-ion batteries, with a wireless control board and an LED number display.</p><div class="tags"><span>Motors</span><span>Wiring</span><span>Wireless board</span></div></div></div>
+<div class="bcard"><div class="v"><video src="distance-alarm.mp4" poster="distance-alarm.jpg" autoplay muted loop playsinline aria-label="Ultrasonic sensor with LCD switching between Safe and Danger"></video></div><div class="t"><h3>Distance Alarm</h3><p>An ultrasonic sensor measures distance; when something gets too close, the LCD switches from "Safe" to "Danger" and the warning LED turns on.</p><div class="tags"><span>Ultrasonic sensor</span><span>LCD</span><span>Arduino</span></div></div></div>
+</div>
+</div></section>
+
+<section class="skills" id="skills"><div class="w">
+<h2>Skills</h2>
+<div class="sk">
+<div><h3>Hardware &amp; electronics</h3><p>Raspberry Pi 5 · Arduino · servos &amp; DC motors · ultrasonic &amp; line sensors · LCDs · I²C · SPI · PWM · GPIO</p></div>
+<div><h3>Software &amp; AI</h3><p>Python · Arduino C++ · Java (Processing) · llama.cpp · local LLMs · Faster-Whisper · REST APIs · threading</p></div>
+<div><h3>Mechanical &amp; CAD</h3><p>FreeCAD · Tinkercad · 3D printing (PETG) · snap-fit enclosures · fit testing</p></div>
+<div><h3>Research &amp; design</h3><p>User interviews · human-centered design · prototyping · presenting to judges</p></div>
 </div>
 </div></section>
 
